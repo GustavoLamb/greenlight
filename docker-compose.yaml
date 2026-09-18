@@ -1,0 +1,19 @@
+name: greenlight
+services:
+  app:
+    container_name: greenlight
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: development # <--- Forces docker to stop at the development stage
+    ports:
+      - '${SERVER_PORT}:${SERVER_PORT}'
+      - '40000:40000'
+    volumes:
+      - ./:/app # Syncs code changes instantly
+    security_opt:
+      - 'seccomp:unconfined'
+    cap_add:
+      - SYS_PTRACE
+    env_file:
+      - ./.env
