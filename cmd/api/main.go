@@ -9,11 +9,12 @@ import (
 	"time"
 )
 
-const version = "1.0.0"
+const version = "1.0.1"
 
 type config struct {
-	port int
-	env  string
+	port      int
+	env       string
+	debugMode bool
 }
 
 type application struct {
@@ -26,9 +27,13 @@ func main() {
 
 	flag.IntVar(&cfg.port, "port", 4000, "API server port")
 	flag.StringVar(&cfg.env, "env", "development", "Enviroment (development|staging|production)")
+	flag.BoolVar(&cfg.debugMode, "debug", false, "Enable debug mode")
 	flag.Parse()
 
-	logger := slog.New(slog.NewJSONHandler(os.Stdout, nil))
+	baseHandler := slog.NewJSONHandler(os.Stdout, nil)
+	traceHandler := NewTraceHandler(baseHandler)
+
+	logger := slog.New(traceHandler)
 
 	app := &application{
 		config: cfg,
