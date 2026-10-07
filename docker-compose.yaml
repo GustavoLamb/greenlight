@@ -1,6 +1,30 @@
 name: greenlight
 services:
+  database:
+    container_name: database
+    image: postgres:latest
+    restart: always
+    ports:
+      - '${DB_PORT}:5432'
+    environment:
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_USER: ${DB_USER}
+      POSTGRES_DB: ${DB_NAME}
+    volumes:
+      - database_volume:/var/lib/postgresql
+    configs:
+      - source: init_extensions
+        target: /docker-entrypoint-initdb.d/01-extensions.sql
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U ${DB_USER} -d ${DB_NAME}']
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
   app:
+    depends_on:
+      database:
+        condition: service_healthy
     container_name: greenlight
     build:
       context: .
@@ -17,3 +41,11 @@ services:
       - SYS_PTRACE
     env_file:
       - ./.env
+
+configs:
+  init_extensions:
+    content: |
+      CREATE EXTENSION IF NOT EXISTS citext;
+
+volumes:
+  database_volume:

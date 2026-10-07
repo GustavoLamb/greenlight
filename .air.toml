@@ -9,7 +9,8 @@ tmp_dir = "tmp"
   bin = "./tmp/main"
   cmd = "go build -o ./tmp/main ./cmd/api"
   delay = 0
-  entrypoint = ["./tmp/main", "-port", "$SERVER_PORT", "-debug", "$DEBUG_MODE"]
+  entrypoint = ["./tmp/main", "-port", "$SERVER_PORT", "-db-dns", "postgres://$DB_USER:$DB_PASSWORD@$DB_HOST/$DB_NAME?sslmode=disable", "db-max-open-conns", "DB_MAX_OPEN_CONNECTIONS", 
+	"db-max-idle-conns", "$DB_MAX_IDLE_CONNECTIONS", "-db-max-idle-time", "$DB_MAX_IDLE_TIME", "-debug", "$DEBUG_MODE"]
   exclude_dir = ["assets", "tmp", "bin", "remote", "migration"]
   exclude_file = []
   exclude_regex = ["_test.go"]
