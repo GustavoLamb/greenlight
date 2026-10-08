@@ -21,6 +21,39 @@ services:
       timeout: 3s
       retries: 10
 
+  migrate:
+    depends_on:
+      database:
+        condition: service_healthy
+    container_name: migrations
+    image: migrate/migrate
+    restart: 'no'
+    volumes:
+      - ./migrations:/migrations
+    command: ['-path', '/migrations', '-database', '${GREENLIGHT_DB_DSN}', 'up']
+
+  migrate-up:
+    depends_on:
+      database:
+        condition: service_healthy
+    container_name: migrations-up
+    image: migrate/migrate
+    profiles: ['tools']
+    volumes:
+      - ./migrations:/migrations
+    command: ['-path', '/migrations', '-database', '${GREENLIGHT_DB_DSN}', 'up']
+
+  migrate-down:
+    depends_on:
+      database:
+        condition: service_healthy
+    container_name: migrations-down
+    image: migrate/migrate
+    profiles: ['tools']
+    volumes:
+      - ./migrations:/migrations
+    command: ['-path', '/migrations', '-database', '${GREENLIGHT_DB_DSN}', 'down']
+
   app:
     depends_on:
       database:
