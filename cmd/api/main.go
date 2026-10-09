@@ -10,6 +10,7 @@ import (
 	"os"
 	"time"
 
+	"github.com/GustavoLamb/greenlight/internal/models"
 	_ "github.com/lib/pq"
 )
 
@@ -30,6 +31,7 @@ type config struct {
 type application struct {
 	config config
 	log    *slog.Logger
+	models models.Models
 }
 
 func main() {
@@ -64,6 +66,7 @@ func main() {
 	app := &application{
 		config: cfg,
 		log:    logger,
+		models: models.NewModels(db),
 	}
 
 	server := &http.Server{
