@@ -7,11 +7,13 @@ import (
 	"fmt"
 	"io"
 	"net/http"
+	"net/url"
 	"slices"
 	"strconv"
 	"strings"
 
 	"github.com/GustavoLamb/greenlight/internal/models"
+	"github.com/GustavoLamb/greenlight/internal/validator"
 	"github.com/julienschmidt/httprouter"
 )
 
@@ -24,6 +26,42 @@ func (app *application) readIDParam(r *http.Request) (int, error) {
 	}
 
 	return id, nil
+}
+
+func (app *application) readString(qs url.Values, key string, defaultValue string) string {
+	value := qs.Get(key)
+
+	if value == "" {
+		return defaultValue
+	}
+
+	return value
+}
+
+func (app *application) readCSV(qs url.Values, key string, defaultValue []string) []string {
+	value := qs.Get(key)
+
+	if value == "" {
+		return defaultValue
+	}
+
+	return strings.Split(value, ",")
+}
+
+func (app *application) readInt(qs url.Values, key string, defaultValue int, v *validator.Validator) int {
+	value := qs.Get(key)
+
+	if value == "" {
+		return defaultValue
+	}
+
+	number, err := strconv.Atoi(value)
+	if err != nil {
+		v.AddError(key, "must be an integer value")
+		return defaultValue
+	}
+
+	return number
 }
 
 type envelope map[string]any
