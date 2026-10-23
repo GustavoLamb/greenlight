@@ -22,7 +22,7 @@ func (app *application) routes() http.Handler {
 	router.HandlerFunc(http.MethodPatch, "/v1/movies/:id", app.updateMovieHandler)
 	router.HandlerFunc(http.MethodDelete, "/v1/movies/:id", app.deleteMovieHandler)
 
-	standard := alice.New(app.recoverPanic, app.traceRequest, app.logRequest)
+	standard := alice.New(app.recoverPanic, app.rateLimit, app.traceRequest, app.logRequest)
 
 	return standard.Then(router)
 }
