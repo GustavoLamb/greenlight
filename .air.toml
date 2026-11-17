@@ -9,11 +9,12 @@ tmp_dir = "tmp"
   bin = "./tmp/main"
   cmd = "go build -o ./tmp/main ./cmd/api"
   delay = 0
-  entrypoint = ["./tmp/main", "-port", "$SERVER_PORT", "-db-dns", "postgres://$DB_USER:$DB_PASSWORD@$DB_HOST/$DB_NAME?sslmode=disable", "db-max-open-conns", "DB_MAX_OPEN_CONNECTIONS", 
-	"db-max-idle-conns", "$DB_MAX_IDLE_CONNECTIONS", "-db-max-idle-time", "$DB_MAX_IDLE_TIME", "-limiter-rps", "$REQUEST_LIMITER_PER_SECOND", 
-	"-limiter-burst", "$REQUEST_LIMITER_BURST", "-limiter-enabled", "$REQUEST_LIMITER_ENABLED","-debug", "$DEBUG_MODE"]
+  entrypoint = ["./tmp/main", "-port=$SERVER_PORT", "-log-level=$LOG_LEVEL", "-db-dns=postgres://$DB_USER:$DB_PASSWORD@$DB_HOST/$DB_NAME?sslmode=disable", "-db-max-open-conns=$DB_MAX_OPEN_CONNECTIONS", 
+	"-db-max-idle-conns=$DB_MAX_IDLE_CONNECTIONS", "-db-max-idle-time=$DB_MAX_IDLE_TIME", "-limiter-rps=$REQUEST_LIMITER_PER_SECOND", 
+	"-limiter-burst=$REQUEST_LIMITER_BURST", "-limiter-enabled=$REQUEST_LIMITER_ENABLED", "-smtp-host=$SMTP_HOST", "-smtp-port=$SMTP_PORT", 
+	"-smtp-username=$SMTP_USERNAME", "-smtp-password=$SMTP_PASSWORD", "-smtp-sender=$SMTP_SENDER",  "-debug=$DEBUG_MODE"]
   exclude_dir = ["assets", "tmp", "bin", "remote", "migration"]
-  exclude_file = []
+  exclude_file = [".env.example"]
   exclude_regex = ["_test.go"]
   exclude_unchanged = false
   follow_symlink = false

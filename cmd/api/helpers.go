@@ -207,3 +207,16 @@ func isClientSemanticError(semErr *json.SemanticError) bool {
 
 	return false
 }
+
+func (app *application) background(fn func()) {
+	app.wg.Go(func() {
+		defer func() {
+			pv := recover()
+			if pv != nil {
+				app.log.Error(fmt.Sprintf("%v", pv))
+			}
+		}()
+
+		fn()
+	})
+}

@@ -48,6 +48,10 @@ func (app *application) serve() error {
 		return err
 	}
 
+	app.log.Info("Waiting for background tasks")
+
+	app.wg.Wait()
+
 	app.log.Info("Shutdown complete")
 	return nil
 }
