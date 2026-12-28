@@ -130,7 +130,7 @@ func (app *application) logRequest(next http.Handler) http.Handler {
 			attrs = append(attrs, "body", body)
 		}
 
-		app.log.InfoContext(r.Context(), "recived request", attrs...)
+		app.log.InfoContext(r.Context(), "Recived request", attrs...)
 
 		next.ServeHTTP(w, r)
 	})
